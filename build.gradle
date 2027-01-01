@@ -120,12 +120,12 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 
     inputs.properties replaceProperties
     expand replaceProperties
-    def templateDir = 'src/main/templates'
     def versionTemplateDir = "src/${project.source_line}/templates"
     if (project.source_line != 'main' && file(versionTemplateDir).exists() && file(versionTemplateDir).isDirectory()) {
-        templateDir = versionTemplateDir
+        from versionTemplateDir
     }
-    from templateDir
+    from 'src/main/templates'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 

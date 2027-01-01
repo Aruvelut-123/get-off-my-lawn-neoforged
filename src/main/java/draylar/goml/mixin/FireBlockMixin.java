@@ -35,6 +35,16 @@ public class FireBlockMixin {
         goml_cancelFireInClaim(world, pos, ci);
     }
 
+    @Inject(
+            method = "checkBurnOut(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ILnet/minecraft/util/RandomSource;ILnet/minecraft/core/Direction;)V",
+            at = @At("HEAD"),
+            cancellable = true,
+            require = 0
+    )
+    private void goml_preventFireNeoForge(Level world, BlockPos pos, int spreadFactor, RandomSource random, int currentAge, Direction direction, CallbackInfo ci) {
+        goml_cancelFireInClaim(world, pos, ci);
+    }
+
     private static void goml_cancelFireInClaim(Level world, BlockPos pos, CallbackInfo ci) {
         if (world.isClientSide()) {
             return;

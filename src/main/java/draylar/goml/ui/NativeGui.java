@@ -229,20 +229,4 @@ public class NativeGui {
             this.gui.removed(this);
         }
     }
-
-    private static final class DisplaySlot extends Slot {
-        private DisplaySlot(SimpleContainer container, int slot) {
-            super(container, slot, 0, 0);
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return false;
-        }
-
-        @Override
-        public boolean mayPickup(Player player) {
-            return false;
-        }
-    }
 }

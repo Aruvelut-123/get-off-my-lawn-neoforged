@@ -35,6 +35,14 @@ jobs:
             minecraft: '26.3'
             java: 25
             project_cache: .gradle
+          - os: ubuntu-latest
+            minecraft: '26.4'
+            java: 25
+            project_cache: .gradle
+          - os: ubuntu-latest
+            minecraft: '26.4.1'
+            java: 25
+            project_cache: .gradle
     runs-on: ${{ matrix.os }}
     steps:
       - name: checkout repository

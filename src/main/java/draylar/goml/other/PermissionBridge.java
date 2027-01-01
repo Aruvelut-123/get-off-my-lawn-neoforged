@@ -133,11 +133,11 @@ public final class PermissionBridge {
     }
 
     public static Predicate<CommandSourceStack> require(Identifier permission, PermissionLevel level) {
-        return source -> checkPermission(source, permission, level);
+        return CommandPermissions.require(permission, level);
     }
 
     public static Predicate<CommandSourceStack> require(Identifier permission, boolean defaultValue) {
-        return source -> checkPermission(source, permission, defaultValue);
+        return CommandPermissions.require(permission, defaultValue);
     }
 
     public static OptionalInt checkPermissionInteger(Player player, Identifier permission) {

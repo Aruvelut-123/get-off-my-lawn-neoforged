@@ -14,6 +14,10 @@ This project is a fork of [Get Off My Lawn Reserved by Patbox](https://github.co
 | 26.1 | 26.1.0.19-beta | None |
 | 26.1.1 | 26.1.1.15-beta | None |
 | 26.1.2 | 26.1.2.87 | None |
+| 26.2 | 26.2.0.88 | None |
+| 26.3 | 26.3.0.16-beta | None |
+| 26.4 | 26.4.0.34-beta | None |
+| 26.4.1 | 26.4.1.9-beta | None |
 
 The metadata accepts later NeoForge builds within the same Minecraft release
 line. They may work, but only the listed baseline is tested and compatibility
@@ -170,6 +174,10 @@ Use PowerShell 7 and the included Gradle wrapper. Java 21 is used for the
 ./scripts/build-version.ps1 -Profile 26.1
 ./scripts/build-version.ps1 -Profile 26.1.1
 ./scripts/build-version.ps1 -Profile 26.1.2
+./scripts/build-version.ps1 -Profile 26.2
+./scripts/build-version.ps1 -Profile 26.3
+./scripts/build-version.ps1 -Profile 26.4
+./scripts/build-version.ps1 -Profile 26.4.1
 ./scripts/build-all.ps1
 ```
 
@@ -179,7 +187,7 @@ matching GOML jar, third-party notices and all applicable license texts. The
 build and release workflows use the same version profiles.
 
 GitHub Actions caches both Gradle's shared dependency state and the
-version-specific Minecraft/NeoForge workspace for all four targets. A missing
+version-specific Minecraft/NeoForge workspace for all supported targets. A missing
 cache is populated after a successful build and reused by later matching
 builds.
 

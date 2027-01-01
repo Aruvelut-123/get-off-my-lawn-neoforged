@@ -32,6 +32,7 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
@@ -93,7 +94,7 @@ public class ForceFieldAugmentBlock extends ClaimAugmentBlock {
                 y = player.level().getHeight(Heightmap.Types.MOTION_BLOCKING, (int) pos.x, (int) pos.z);
             }
 
-            player.randomTeleport(pos.x, y, pos.z, true, state -> true);
+            player.randomTeleport(pos.x, y, pos.z, true, BlockTags.DANGEROUS_FOR_TELEPORTATION);
 
             player.setDeltaMovement(Vec3.atLowerCornerOf(dir.getUnitVec3i()).scale(0.2));
 
